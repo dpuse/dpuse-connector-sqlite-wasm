@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "0.14.0",
-    "generatedAt": "2026-11-28T11:04:06.603Z",
+    "generatedAt": "2026-12-02T16:25:37.300Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -21,7 +21,7 @@
       "name": "[unassigned]",
       "type": "other",
       "format": "other",
-      "uncompressed": 38449,
+      "uncompressed": 38455,
       "gzip": 658,
       "brotli": 0,
       "parent": "dist/dpuse-connector-sqlite-wasm.es.js"
@@ -30,8 +30,8 @@
       "kind": "asset",
       "name": "dist/dpuse-connector-sqlite-wasm.es.js",
       "type": "script",
-      "uncompressed": 314952,
-      "gzip": 79524,
+      "uncompressed": 315025,
+      "gzip": 79545,
       "brotli": 0
     },
     {
@@ -39,7 +39,7 @@
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 74001
+      "uncompressed": 75341
     },
     {
       "kind": "chunk",
@@ -64,7 +64,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 248220,
-      "gzip": 69294,
+      "gzip": 69293,
       "brotli": 0,
       "parent": "dist/dpuse-connector-sqlite-wasm.es.js"
     },
@@ -73,15 +73,15 @@
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 14868
+      "uncompressed": 14947
     },
     {
       "kind": "chunk",
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 9424,
-      "gzip": 3082,
+      "uncompressed": 9491,
+      "gzip": 3103,
       "brotli": 0,
       "parent": "dist/dpuse-connector-sqlite-wasm.es.js"
     },

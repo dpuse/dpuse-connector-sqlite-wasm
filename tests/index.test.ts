@@ -12,7 +12,16 @@ import { Connector } from '@/index';
 // ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const DAY = 86_400_000;
-const PREVIEW_OPTIONS = { chunkSize: undefined, dataFormatId: undefined, encodingId: undefined, extension: undefined, mimeType: undefined, parserId: undefined, valueDelimiterId: undefined };
+const PREVIEW_OPTIONS = {
+    canReuseBytes: false,
+    chunkSize: undefined,
+    dataFormatId: undefined,
+    encodingId: undefined,
+    extension: undefined,
+    mimeType: undefined,
+    parserId: undefined,
+    valueDelimiterId: undefined
+};
 const QUERY_OPTIONS = { aggregates: [], columnConfigs: [], filters: [], groupColumnIndexes: [], limit: 1, offset: 0, path: 'sales', sorts: [] };
 const READ_OPTIONS = { chunkSize: 2, dataFormatId: 'unknown' as const, encodingId: undefined, parserId: undefined, valueDelimiterId: undefined };
 
