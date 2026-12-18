@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "0.14.0",
-    "generatedAt": "2026-12-14T17:26:09.881Z",
+    "generatedAt": "2026-12-18T15:41:21.444Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -21,8 +21,8 @@
       "name": "[unassigned]",
       "type": "other",
       "format": "other",
-      "uncompressed": 38835,
-      "gzip": 712,
+      "uncompressed": 38987,
+      "gzip": 708,
       "brotli": 0,
       "parent": "dist/dpuse-connector-sqlite-wasm.es.js"
     },
@@ -30,8 +30,8 @@
       "kind": "asset",
       "name": "dist/dpuse-connector-sqlite-wasm.es.js",
       "type": "script",
-      "uncompressed": 1572435,
-      "gzip": 622363,
+      "uncompressed": 1571825,
+      "gzip": 622637,
       "brotli": 0
     },
     {
@@ -39,15 +39,15 @@
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 77113
+      "uncompressed": 79758
     },
     {
       "kind": "chunk",
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 10863,
-      "gzip": 3366,
+      "uncompressed": 10640,
+      "gzip": 3304,
       "brotli": 0,
       "parent": "dist/dpuse-connector-sqlite-wasm.es.js"
     },
@@ -80,8 +80,8 @@
       "name": "node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3-bundler-friendly-CKJF5XEn.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 1505162,
-      "gzip": 612254,
+      "uncompressed": 1504691,
+      "gzip": 612614,
       "brotli": 0,
       "parent": "dist/dpuse-connector-sqlite-wasm.es.js"
     },
@@ -111,8 +111,8 @@
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 9492,
-      "gzip": 3024,
+      "uncompressed": 9486,
+      "gzip": 3018,
       "brotli": 0,
       "parent": "dist/dpuse-connector-sqlite-wasm.es.js"
     },
@@ -128,8 +128,8 @@
       "name": "src/sqliteStore.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 8071,
-      "gzip": 2976,
+      "uncompressed": 8009,
+      "gzip": 2961,
       "brotli": 0,
       "parent": "dist/dpuse-connector-sqlite-wasm.es.js"
     }
