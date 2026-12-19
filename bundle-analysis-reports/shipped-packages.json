@@ -1,6 +1,6 @@
 {
     "packages": [
-        "@dpuse/dpuse-shared@1.0.280",
+        "@dpuse/dpuse-shared@1.0.282",
         "@sqlite.org/sqlite-wasm@3.55.0-build1",
         "valibot@1.6.0"
     ],

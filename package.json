@@ -1,6 +1,6 @@
 {
     "name": "@dpuse/dpuse-connector-sqlite-wasm",
-    "version": "1.0.139",
+    "version": "1.0.140",
     "private": false,
     "description": "Stores data views for investigation in a SQLite database saved in the browser (OPFS).",
     "license": "MIT",
@@ -60,12 +60,12 @@
         "test": "node -e \"import('@dpuse/dpuse-development').then(m => m.testProject())\""
     },
     "dependencies": {
-        "@dpuse/dpuse-shared": "^1.0.280",
+        "@dpuse/dpuse-shared": "^1.0.282",
         "@sqlite.org/sqlite-wasm": "3.55.0-build1"
     },
     "devDependencies": {
-        "@dpuse/dpuse-development": "^1.1.121",
-        "@dpuse/eslint-config-dpuse": "^1.1.111",
+        "@dpuse/dpuse-development": "^1.1.123",
+        "@dpuse/eslint-config-dpuse": "^1.1.112",
         "@types/node": "^26.6.12",
         "@types/trusted-types": "^2.0.7",
         "@vitest/coverage-v8": "^5.1.2",
