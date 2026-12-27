@@ -34,7 +34,7 @@ import type {
     StoreRecord,
     ToolConfig
 } from '@dpuse/dpuse-shared';
-import { ConnectorError, normalizeToError, resolveRequestSignal, resolveStorePath } from '@dpuse/dpuse-shared';
+import { ConnectorError, loadReaderShared, normalizeToError, resolveRequestSignal, resolveStorePath } from '@dpuse/dpuse-shared';
 
 // ── Local Framework
 import { readStoreObjectRecords } from '@/sqliteStore';
@@ -71,7 +71,6 @@ const initialiseSqliteModule = sqlite3InitModule as (moduleArgument: { locateFil
 // its database, and each database is a file of its own, opened on first use. Only one tab can open the store, so opening
 // takes a Web Lock first and closing releases it, for every database at once.
 export class Connector implements ConnectorInterface {
-    private readonly connectorUtilities: ConnectorUtilities;
     private readonly toolConfigs;
     databases: Map<string, OpfsSAHPoolDatabase>; // By database name.
     pendingCloseStore: Promise<void> | undefined;
@@ -81,8 +80,7 @@ export class Connector implements ConnectorInterface {
     releaseLock: (() => Promise<void>) | undefined;
     storeWasTakenOver: boolean; // Another tab took the store, so this tab says so until it opens the store again.
 
-    constructor(connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
-        this.connectorUtilities = connectorUtilities;
+    constructor(_connectorUtilities: ConnectorUtilities, toolConfigs: ToolConfig[]) {
         this.databases = new Map();
         this.pendingCloseStore = undefined;
         this.pendingOpenStore = undefined;
@@ -109,7 +107,8 @@ export class Connector implements ConnectorInterface {
             const startedAt = performance.now();
             await this.openStoreForReading();
             const sourceTable = this.establishSourceTable(options.path);
-            const columnAuditor = this.connectorUtilities.constructColumnAuditor(false, constructDeclaredColumnConfigs(sourceTable.columnConfigs));
+            const { constructColumnAuditor } = await loadReaderShared(this.toolConfigs);
+            const columnAuditor = constructColumnAuditor(false, constructDeclaredColumnConfigs(sourceTable.columnConfigs));
             const totalRecordCount = countStoreObjectRecords(sourceTable.database, sourceTable.tableName);
             let recordCount = 0;
             let isComplete = true;
@@ -215,7 +214,8 @@ export class Connector implements ConnectorInterface {
             const totalCount = countStoreObjectRecords(database, tableName);
             const parsedRecords = records.map((record) => convertStoreRecordToParsedRecord(record));
             const isComplete = records.length === totalCount;
-            const inferenceSummary = this.connectorUtilities.inferDataTypes(parsedRecords, false, constructDeclaredColumnConfigs(columnConfigs), isComplete);
+            const { inferDataTypes } = await loadReaderShared(this.toolConfigs);
+            const inferenceSummary = inferDataTypes(parsedRecords, false, constructDeclaredColumnConfigs(columnConfigs), isComplete);
             return {
                 contentAuditConfig: constructContentAuditConfig(asAt, startedAt, inferenceSummary.columnConfigs, records.length, isComplete),
                 readingConfig: constructReadingConfig(),

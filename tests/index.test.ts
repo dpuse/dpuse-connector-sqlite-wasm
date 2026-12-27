@@ -4,10 +4,20 @@ import { describe, expect, it, vi } from 'vitest';
 
 // ── DPUse Framework
 import { findStoreErrorId } from '@dpuse/dpuse-shared';
-import type { ConnectorUtilities, StoreRecord } from '@dpuse/dpuse-shared';
+import type { RetrieveRecordsChunk, RetrieveRecordsSummary, StoreRecord } from '@dpuse/dpuse-shared';
 
 // ── Local Framework
 import { Connector } from '@/index';
+
+// ── Mocks ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+// The shared reader library is loaded from its URL in the app. Here the helper that builds a connector says what the
+// library holds.
+const readerShared = vi.hoisted((): { current: object } => ({ current: {} }));
+vi.mock('@dpuse/dpuse-shared', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    loadReaderShared: vi.fn(() => Promise.resolve(readerShared.current))
+}));
 
 // ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -375,7 +385,7 @@ describe('Connector', () => {
 
 // The pool keeps databases in the browser's private file system, so in-memory databases holding the tables given stand in
 // for its files. A journal file sits beside one database, as it does while a change is saved.
-function constructListingConnector(tableNamesByFilePath: Record<string, string[]>, connectorUtilities = {} as ConnectorUtilities): Connector {
+function constructListingConnector(tableNamesByFilePath: Record<string, string[]>): Connector {
     const databasesByFilePath = new Map(
         Object.entries(tableNamesByFilePath).map(([filePath, tableNames]) => {
             const database = new sqlite3.oo1.DB(':memory:');
@@ -389,7 +399,7 @@ function constructListingConnector(tableNamesByFilePath: Record<string, string[]
             return databasesByFilePath.get(filePath);
         }
     };
-    const connector = new Connector(connectorUtilities, []);
+    const connector = new Connector({} as never, []);
     connector.poolUtility = poolUtility as never;
     connector.databases.set('default', databasesByFilePath.get('/default.sqlite3') as never);
     return connector;
@@ -446,15 +456,16 @@ function constructReadingConnector(): {
     const auditRecords = vi.fn();
     const constructColumnAuditor = vi.fn(() => ({ auditRecords, completeAudit: () => ({ columnConfigs: ['audited'], hasHeaders: false }) }));
     const inferDataTypes = vi.fn(() => ({ columnConfigs: ['inferred'], hasHeaders: false }));
-    const connector = constructListingConnector({ '/default.sqlite3': [] }, { constructColumnAuditor, inferDataTypes } as unknown as ConnectorUtilities);
+    readerShared.current = { constructColumnAuditor, inferDataTypes };
+    const connector = constructListingConnector({ '/default.sqlite3': [] });
     return { auditRecords, connector, constructColumnAuditor, inferDataTypes };
 }
 
-async function collectRetrieval(retrieval: AsyncGenerator<{ records: unknown }, { recordCount: number }>): Promise<{ chunks: StoreRecord[][]; summary: { recordCount: number } }> {
+async function collectRetrieval(retrieval: AsyncGenerator<RetrieveRecordsChunk, RetrieveRecordsSummary>): Promise<{ chunks: StoreRecord[][]; summary: RetrieveRecordsSummary }> {
     const chunks: StoreRecord[][] = [];
     for (;;) {
         const next = await retrieval.next();
         if (next.done === true) return { chunks, summary: next.value };
-        chunks.push(next.value.records as StoreRecord[]);
+        if (next.value.typeId === 'storeRecordArray') chunks.push(next.value.records); // A store hands over the records it holds, already typed.
     }
 }
