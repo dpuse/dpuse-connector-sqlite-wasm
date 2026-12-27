@@ -96,7 +96,7 @@ License data is updated each time `npm run document` is run, using [CycloneDX](h
 
 | Dependency                                                       |    Version    | License(s) | Document                                                                                                                                       |
 | :--------------------------------------------------------------- | :-----------: | :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)     |    1.0.282    | MIT        | [LICENSE](https://github.com/dpuse/dpuse-connector-sqlite-wasm/blob/main/licenses/downloads/@dpuse/dpuse-shared@1.0.282-LICENSE.txt)           |
+| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)     |    1.0.300    | MIT        | [LICENSE](https://github.com/dpuse/dpuse-connector-sqlite-wasm/blob/main/licenses/downloads/@dpuse/dpuse-shared@1.0.300-LICENSE.txt)           |
 | [@sqlite.org/sqlite-wasm](https://github.com/sqlite/sqlite-wasm) | 3.55.0-build1 | Apache-2.0 | [LICENSE](https://github.com/dpuse/dpuse-connector-sqlite-wasm/blob/main/licenses/downloads/@sqlite.org/sqlite-wasm@3.55.0-build1-LICENSE.txt) |
 | [valibot](https://github.com/open-circle/valibot)                |     1.6.0     | MIT        | [LICENSE](https://github.com/dpuse/dpuse-connector-sqlite-wasm/blob/main/licenses/downloads/valibot@1.6.0-LICENSE.txt)                         |
 
@@ -104,7 +104,7 @@ License data is updated each time `npm run document` is run, using [CycloneDX](h
 
 The dependency tree below shows how each package in the table above is reached — direct and transitive — along with its installed version, release date, and update status. A package that does not ship itself, such as one whose parts are bundled separately, is left out and what ships beneath it is shown in its place. Packages flagged ❗ have a newer version available; ⚠️ indicates a package that hasn't been updated in the last 6 months or longer. Neither flag necessarily indicates a problem: we let new releases stabilise before upgrading, and some packages are mature and stable (have limited or no dependencies), so they require no active development.
 
-- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.282 — this month: 2026-12-19
+- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.300 — this month: 2026-12-27
     - **[valibot](https://github.com/open-circle/valibot)** 1.6.0 — this month: 2026-12-04
 - **[@sqlite.org/sqlite-wasm](https://github.com/sqlite/sqlite-wasm)** 3.55.0-build1 — this month: 2026-12-09
 
@@ -118,15 +118,15 @@ This report is updated with each release, from the bundle the release builds, us
 
 _Note: Sonda's Vite reports currently exclude CSS files, since Vite does not generate source maps for CSS._
 
-| Chunk/Module/File                                                                                                                                 | Composition                                                                                     |
-| :------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------- |
-| **All 2 files**                                                                                                                                   | 2.4&nbsp;MB&nbsp;·&nbsp;gzip&nbsp;1015.2&nbsp;kB                                                |
-| **dist/dpuse-connector-sqlite-wasm.es.js**                                                                                                        | 1.5&nbsp;MB&nbsp;·&nbsp;gzip&nbsp;608.0&nbsp;kB&nbsp;·&nbsp;63.3%&nbsp;of&nbsp;the&nbsp;build   |
-| &nbsp;&nbsp;&nbsp;&nbsp;@sqlite.org/sqlite-wasm → <abbr title="dist/sqlite3-bundler-friendly-CKJF5XEn.mjs">…friendly-CKJF5XEn.mjs</abbr> + 1 more | `███████████████████░`&nbsp;95.7%&nbsp;·&nbsp;1.4&nbsp;MB                                       |
-| &nbsp;&nbsp;&nbsp;&nbsp;src → index.ts + 1 more                                                                                                   | `░░░░░░░░░░░░░░░░░░░░`&nbsp;1.1%&nbsp;·&nbsp;17.1&nbsp;kB                                       |
-| &nbsp;&nbsp;&nbsp;&nbsp;@dpuse/dpuse-shared → dist/dpuse-shared.es.js                                                                             | `░░░░░░░░░░░░░░░░░░░░`&nbsp;0.7%&nbsp;·&nbsp;10.4&nbsp;kB                                       |
-| &nbsp;&nbsp;&nbsp;&nbsp;(bundler output, whitespace & JSON)                                                                                       | `░░░░░░░░░░░░░░░░░░░░`&nbsp;2.5%&nbsp;·&nbsp;38.1&nbsp;kB                                       |
-| **dist/sqlite3.wasm**                                                                                                                             | 888.2&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;407.1&nbsp;kB&nbsp;·&nbsp;36.7%&nbsp;of&nbsp;the&nbsp;build |
+| Chunk/Module/File                                                                                                                        | Composition                                                                                     |
+| :--------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
+| **All 2 files**                                                                                                                          | 2.4&nbsp;MB&nbsp;·&nbsp;gzip&nbsp;1015.3&nbsp;kB                                                |
+| **dist/dpuse-connector-sqlite-wasm.es.js**                                                                                               | 1.5&nbsp;MB&nbsp;·&nbsp;gzip&nbsp;608.1&nbsp;kB&nbsp;·&nbsp;63.4%&nbsp;of&nbsp;the&nbsp;build   |
+| &nbsp;&nbsp;&nbsp;&nbsp;@sqlite.org/sqlite-wasm → <abbr title="dist/sqlite3-bundler-friendly-CKJF5XEn.mjs">…friendly-CKJF5XEn.mjs</abbr> | `███████████████████░`&nbsp;95.7%&nbsp;·&nbsp;1.4&nbsp;MB                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;src → index.ts + 1 more                                                                                          | `░░░░░░░░░░░░░░░░░░░░`&nbsp;1.1%&nbsp;·&nbsp;17.0&nbsp;kB                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;@dpuse/dpuse-shared → dist/dpuse-shared.es.js                                                                    | `░░░░░░░░░░░░░░░░░░░░`&nbsp;0.7%&nbsp;·&nbsp;11.4&nbsp;kB                                       |
+| &nbsp;&nbsp;&nbsp;&nbsp;(bundler output, whitespace & JSON)                                                                              | `░░░░░░░░░░░░░░░░░░░░`&nbsp;2.5%&nbsp;·&nbsp;38.0&nbsp;kB                                       |
+| **dist/sqlite3.wasm**                                                                                                                    | 888.2&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;407.1&nbsp;kB&nbsp;·&nbsp;36.6%&nbsp;of&nbsp;the&nbsp;build |
 
 Bars show each row's share of its output file.
 
