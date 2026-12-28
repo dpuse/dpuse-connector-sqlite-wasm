@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "0.14.0",
-    "generatedAt": "2026-12-27T15:53:48.033Z",
+    "version": "0.15.0",
+    "generatedAt": "2026-12-28T12:07:46.939Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -81,13 +81,6 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 9892
-    },
-    {
-      "kind": "filesystem",
-      "name": "node_modules/@sqlite.org/sqlite-wasm/dist/sqlite3-worker1.mjs",
-      "type": "script",
-      "format": "esm",
-      "uncompressed": 236
     },
     {
       "kind": "filesystem",
